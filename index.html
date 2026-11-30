@@ -2,74 +2,384 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>منظومة التوزيع الميداني</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظومة التوزيع الميداني - ماجد | نظام SAP مصغر</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial}
+body{background:#eef2f7;margin:0;padding:10px}
+header{background:#0b4da2;color:#fff;padding:15px;border-radius:12px;text-align:center}
+h1{margin:0;font-size:22px} p{margin:5px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{flex:1;min-width:130px;padding:12px;border:0;border-radius:10px;background:#fff;cursor:pointer;font-weight:bold}
+.tabs button.active{background:#0b4da2;color:#fff}
+.card{background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
+label{font-weight:bold;display:block;margin-top:10px}
+input,select,textarea{width:100%;padding:11px;margin-top:4px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.btn{padding:12px;border:0;border-radius:9px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px;font-size:16px}
+.green{background:#16a34a;color:#fff}.blue{background:#0b4da2;color:#fff}.orange{background:#f59e0b;color:#fff}.red{background:#dc2626;color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border:1px solid #ddd;padding:8px;text-align:center}
+th{background:#0b4da2;color:#fff}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi div{background:#fff;padding:12px;border-radius:10px;text-align:center;border-top:4px solid #0b4da2}
+.kpi b{font-size:20px;display:block;margin-top:4px}
+.hidden{display:none}
+.item-box{border:1px solid #ddd;padding:10px;border-radius:8px;margin:8px 0;background:#fafbfd}
+@media print{ .no-print{display:none!important} body{background:#fff} .card{box-shadow:none;border:1px solid #ccc} }
+</style>
 </head>
-<body style="font-family:sans-serif;background:#f1f5f9">
+<body>
 
-<div id="loginPage" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px">
-<div style="background:white;border-radius:24px;padding:32px;width:100%;max-width:400px;text-align:center;box-shadow:0 10px 30px #0002">
-<div style="width:80px;height:80px;background:#2563eb;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px"><span style="color:white;font-size:40px;font-weight:900">ت</span></div>
-<h1 style="font-size:24px;font-weight:900">منظومة التوزيع الميداني</h1>
-<p style="color:#64748b;font-size:14px">إدارة المبيعات والمندوبين</p>
-<input id="user" style="width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;margin-top:20px" placeholder="اسم المستخدم" value="admin">
-<input id="pass" type="password" style="width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;margin-top:10px" placeholder="كلمة المرور" value="1234">
-<button onclick="login()" style="width:100%;background:#2563eb;color:white;padding:12px;border-radius:12px;font-weight:bold;margin-top:16px;border:none">دخول للنظام</button>
-<p style="font-size:12px;color:#94a3b8;margin-top:8px">admin / 1234</p>
+<header>
+<h1>أهلاً بك، ماجد 👋 منظومة التوزيع الميداني</h1>
+<p>نظام فاتورة + سند قبض + مديونية + طلبات الموزعين - نظام SAP مصغر</p>
+</header>
+
+<div class="kpi no-print" style="margin-top:12px">
+<div>إجمالي المبيعات<b id="k_sales">0 ريال</b></div>
+<div>إجمالي المديونية<b id="k_debt">0 ريال</b></div>
+<div>سندات القبض<b id="k_receipt">0 ريال</b></div>
+<div>المرتجع<b id="k_return">0 ريال</b></div>
+</div>
+
+<div class="tabs no-print">
+<button onclick="show('customers')" id="t_customers" class="active">1- العملاء</button>
+<button onclick="show('products')" id="t_products">2- المنتجات</button>
+<button onclick="show('invoice')" id="t_invoice">3- فاتورة بيع</button>
+<button onclick="show('receipt')" id="t_receipt">4- سند قبض</button>
+<button onclick="show('order')" id="t_order">5- طلب الموزع للمشرف</button>
+<button onclick="show('report')" id="t_report">6- تقرير المفتش</button>
+</div>
+
+<!-- العملاء -->
+<div id="customers" class="card">
+<h3>👤 إضافة عميل جديد - رقم العميل + الموقع</h3>
+<div class="row">
+<div><label>رقم العميل</label><input id="c_id" placeholder="مثال: 1001"></div>
+<div><label>اسم العميل / المحل</label><input id="c_name" placeholder="مثال: بقالة النجم"></div>
+</div>
+<div class="row">
+<div><label>رقم جوال العميل</label><input id="c_phone" placeholder="77xxxxxxx"></div>
+<div><label>موقع العميل / السوق</label><input id="c_loc" placeholder="مثال: صنعاء - شارع حدة"></div>
+</div>
+<label>رابط موقع جوجل ماب (اختياري)</label>
+<input id="c_map" placeholder="الصق رابط الموقع هنا">
+<button class="btn green" onclick="addCustomer()">+ حفظ العميل</button>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>رقم</th><th>الاسم</th><th>الجوال</th><th>الموقع</th><th>إجمالي الدين</th><th>المدفوع</th><th>المتبقي</th></tr></thead>
+<tbody id="customersList"></tbody>
+</table>
 </div>
 </div>
 
-<div id="mainPage" style="display:none;padding:16px;max-width:600px;margin:auto">
-<div style="background:#2563eb;color:white;padding:20px;border-radius:16px"><h2>أهلاً بك، ماجد 👋</h2><p>منظومة التوزيع الميداني</p></div>
-<div style="background:white;padding:20px;border-radius:16px;margin-top:16px">
-<h3>📝 عملية بيع جديدة</h3>
-<input id="cust" style="width:100%;border:1px solid #ddd;padding:12px;border-radius:12px;margin-top:8px" placeholder="اسم العميل">
-<input id="prod" style="width:100%;border:1px solid #ddd;padding:12px;border-radius:12px;margin-top:8px" placeholder="اسم المنتج">
-<input id="price" type="number" style="width:48%;border:1px solid #ddd;padding:12px;border-radius:12px;margin-top:8px" placeholder="السعر">
-<input id="qty" type="number" value="1" style="width:48%;border:1px solid #ddd;padding:12px;border-radius:12px;margin-top:8px" placeholder="الكمية">
-<button onclick="addSale()" style="width:100%;background:#22c55e;color:white;padding:12px;border-radius:12px;margin-top:12px;border:none;font-weight:bold">إضافة للسند +</button>
+<!-- المنتجات -->
+<div id="products" class="card hidden">
+<h3>📦 منتجات التوزيع - الكمية والمرتجع</h3>
+<div class="row">
+<div><label>اسم المنتج</label><input id="p_name" placeholder="مثال: مياه معدنية 500مل"></div>
+<div><label>السعر</label><input id="p_price" type="number" min="0" value="500"></div>
 </div>
-<div style="background:white;padding:20px;border-radius:16px;margin-top:16px">
-<h3>🧾 السند الحالي</h3>
-<div id="list">لا يوجد مبيعات بعد</div>
-<div style="display:flex;justify-content:space-between;font-weight:900;border-top:1px solid #eee;padding-top:10px;margin-top:10px"><span>الإجمالي:</span><span id="total">0 ريال</span></div>
-<button onclick="window.print()" style="width:100%;background:#1e293b;color:white;padding:12px;border-radius:12px;margin-top:12px;border:none;font-weight:bold">طباعة السند 🖨️</button>
+<div class="row">
+<div><label>الكمية اللي خرجت مع الموزع</label><input id="p_out" type="number" min="0" value="0"></div>
+<div><label>الكمية المرتجعة (المراجع)</label><input id="p_ret" type="number" min="0" value="0"></div>
 </div>
-<div style="background:white;padding:15px;margin:16px auto;width:300px;text-align:center;border:1px dashed #ccc">
-<div style="font-weight:900">منظومة التوزيع الميداني</div>
-<div style="font-size:12px">ماجد الأحمدي - عدن</div>
-<div id="printList" style="font-size:12px;margin-top:8px"></div>
-<div style="font-weight:900;margin-top:8px">الإجمالي: <span id="printTotal">0</span></div>
-<div style="font-size:11px;margin-top:8px">شكراً لتعاملكم معنا<br>نتمنى لكم يوماً سعيداً</div>
+<button class="btn green" onclick="addProduct()">+ إضافة منتج</button>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>المنتج</th><th>السعر</th><th>خرج</th><th>مرتجع</th><th>المباع فعلاً</th><th>قيمة المباع</th></tr></thead>
+<tbody id="productsList"></tbody>
+</table>
 </div>
+</div>
+
+<!-- فاتورة -->
+<div id="invoice" class="card hidden">
+<h3>🧾 نظام فاتورة - بيع جديد</h3>
+<label>اختر العميل</label><select id="inv_customer"></select>
+<label>اختر المنتج</label><select id="inv_product"></select>
+<div class="row">
+<div><label>الكمية</label><input id="inv_qty" type="number" min="1" value="1"></div>
+<div><label>المرتجع من هذه الفاتورة</label><input id="inv_ret" type="number" min="0" value="0"></div>
+</div>
+<button class="btn blue" onclick="addToInvoice()">+ إضافة للفاتورة</button>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>المنتج</th><th>الكمية</th><th>مرتجع</th><th>السعر</th><th>الإجمالي</th></tr></thead>
+<tbody id="invItems"></tbody>
+</table>
+</div>
+<h2>الإجمالي: <span id="invTotal">0</span> ريال</h2>
+<button class="btn green no-print" onclick="saveInvoice()">💾 حفظ الفاتورة وحساب الدين على العميل</button>
+<button class="btn orange no-print" onclick="window.print()">🖨️ طباعة الفاتورة</button>
+<h4>الفواتير المحفوظة</h4><div id="invoicesList"></div>
+</div>
+
+<!-- سند قبض -->
+<div id="receipt" class="card hidden">
+<h3>💵 نظام سندات قبض</h3>
+<label>اختر العميل اللي دفع</label><select id="rec_customer"></select>
+<label>المبلغ المدفوع</label><input id="rec_amount" type="number" min="1" placeholder="مثال: 20000">
+<label>طريقة الدفع</label><select id="rec_type"><option>كاش</option><option>تحويل</option><option>شيك</option></select>
+<button class="btn green" onclick="addReceipt()">+ إصدار سند قبض وخصم من الدين</button>
+<div id="receiptsList"></div>
+</div>
+
+<!-- طلب الموزع -->
+<div id="order" class="card hidden">
+<h3>🛵 طلب الموزع - يرسل للمشرف / المفتش</h3>
+<label>رقم واتساب المشرف (مع رمز الدولة، مثال: 967777000000)</label>
+<input id="o_supervisor_phone" placeholder="967777000000" onchange="saveSupervisorPhone()">
+<label>اسم الموزع / البائع</label><input id="o_seller" placeholder="مثال: أحمد - خط حدة">
+<label>اسم العميل المطلوب</label><input id="o_client" placeholder="اسم المحل">
+<label>الطلب - اكتب المنتجات والكميات</label>
+<textarea id="o_text" rows="4" placeholder="مثال: 50 كرتون مياه، 20 كرتون عصير..."></textarea>
+<button class="btn blue" onclick="addOrder()">📤 حفظ وإرسال الطلب للمشرف</button>
+<button class="btn orange" onclick="sendWhatsApp()">📲 إرسال آخر طلب واتساب للمشرف</button>
+<div id="ordersList"></div>
+</div>
+
+<!-- تقرير -->
+<div id="report" class="card hidden">
+<h3>🔍 تقرير المفتش / المشرف</h3>
+<p>هذا التقرير يجمع كل شي: كم باع كل موزع، كم دين كل عميل، كم سند قبض.</p>
+<div id="reportBox"></div>
+<button class="btn red no-print" onclick="if(confirm('متأكد تحذف كل البيانات؟')){localStorage.removeItem('majed_sap');location.reload()}">🗑️ مسح كل البيانات والبدء من جديد</button>
 </div>
 
 <script>
-let sales=[];
-function login(){
-if(document.getElementById('user').value=='admin' && document.getElementById('pass').value=='1234'){
-document.getElementById('loginPage').style.display='none';
-document.getElementById('mainPage').style.display='block';
-}else{alert('جرب admin / 1234');}
+const STORAGE_KEY = 'majed_sap';
+let DB = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+  customers: [],
+  products: [],
+  invoices: [],
+  receipts: [],
+  orders: [],
+  supervisorPhone: '967777000000'
+};
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+  render();
 }
-function addSale(){
-let p=document.getElementById('prod').value;
-let pr=Number(document.getElementById('price').value);
-let q=Number(document.getElementById('qty').value);
-let c=document.getElementById('cust').value||'عميل';
-if(!p||!pr){alert('اكتب المنتج والسعر');return;}
-sales.push({p,pr,q,c,total:pr*q});render();
-document.getElementById('prod').value='';document.getElementById('price').value='';
+
+function show(id) {
+  ['customers','products','invoice','receipt','order','report'].forEach(x => {
+    document.getElementById(x).classList.add('hidden');
+    document.getElementById('t_' + x).classList.remove('active');
+  });
+  document.getElementById(id).classList.remove('hidden');
+  document.getElementById('t_' + id).classList.add('active');
 }
-function render(){
-let t=0,h='',ph='';
-sales.forEach(s=>{t+=s.total;h+='<div>'+s.p+' × '+s.q+' - '+s.c+' = '+s.total+'</div>';ph+='<div>'+s.p+' × '+s.q+' = '+s.total+'</div>';});
-document.getElementById('list').innerHTML=h||'لا يوجد مبيعات بعد';
-document.getElementById('printList').innerHTML=ph;
-document.getElementById('total').innerText=t+' ريال';
-document.getElementById('printTotal').innerText=t+' ريال';
+
+function saveSupervisorPhone() {
+  const val = o_supervisor_phone.value.trim().replace(/\D/g, '');
+  if (val) {
+    DB.supervisorPhone = val;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+  }
 }
+
+function addCustomer() {
+  const name = c_name.value.trim();
+  if (!name) return alert('اكتب اسم العميل');
+  const id = c_id.value.trim() || String(Date.now()).slice(-4);
+  DB.customers.push({
+    id,
+    name,
+    phone: c_phone.value.trim(),
+    loc: c_loc.value.trim(),
+    map: c_map.value.trim()
+  });
+  save();
+  alert('تم حفظ العميل ✅');
+  c_id.value = ''; c_name.value = ''; c_phone.value = ''; c_loc.value = ''; c_map.value = '';
+}
+
+function addProduct() {
+  const name = p_name.value.trim();
+  if (!name) return alert('اكتب اسم المنتج');
+  const price = Math.max(0, +p_price.value || 0);
+  const out = Math.max(0, +p_out.value || 0);
+  const ret = Math.max(0, +p_ret.value || 0);
+  DB.products.push({ name, price, out, ret });
+  save();
+  p_name.value = ''; p_out.value = '0'; p_ret.value = '0';
+}
+
+let curItems = [];
+function addToInvoice() {
+  const pi = inv_product.value;
+  const p = DB.products[pi];
+  if (!p) return alert('أضف منتجاً أولاً');
+  const q = Math.max(0, +inv_qty.value || 0);
+  const r = Math.max(0, +inv_ret.value || 0);
+  if (q <= 0) return alert('الكمية يجب أن تكون أكبر من صفر');
+  if (r > q) return alert('المرتجع لا يمكن أن يتجاوز الكمية');
+  const netQty = q - r;
+  curItems.push({
+    name: p.name,
+    price: p.price,
+    qty: q,
+    ret: r,
+    netQty,
+    total: netQty * p.price,
+    retValue: r * p.price
+  });
+  renderInv();
+}
+
+function renderInv() {
+  invItems.innerHTML = curItems.map(i =>
+    `<tr><td>${i.name}</td><td>${i.qty}</td><td>${i.ret}</td><td>${i.price}</td><td>${i.total}</td></tr>`
+  ).join('');
+  invTotal.innerText = curItems.reduce((s, i) => s + i.total, 0);
+}
+
+function saveInvoice() {
+  if (!curItems.length) return alert('الفاتورة فارغة');
+  const ci = inv_customer.value;
+  const cust = DB.customers[ci];
+  if (!cust) return alert('أضف عميلاً أولاً');
+  const total = curItems.reduce((s, i) => s + i.total, 0);
+  DB.invoices.push({
+    customer: cust.name,
+    cid: cust.id,
+    date: new Date().toLocaleDateString('ar-YE'),
+    items: [...curItems],
+    total
+  });
+  curItems = [];
+  renderInv();
+  save();
+  alert(`تم حفظ الفاتورة ✅ وصار دين على ${cust.name} = ${total}`);
+}
+
+function addReceipt() {
+  const ci = rec_customer.value;
+  const cust = DB.customers[ci];
+  if (!cust) return alert('أضف عميلاً أولاً');
+  const amt = +rec_amount.value;
+  if (!amt || amt <= 0) return alert('اكتب المبلغ المدفوع');
+  DB.receipts.push({
+    customer: cust.name,
+    cid: cust.id,
+    amount: amt,
+    type: rec_type.value,
+    date: new Date().toLocaleDateString('ar-YE')
+  });
+  save();
+  alert('تم إصدار سند قبض ✅');
+  rec_amount.value = '';
+}
+
+function addOrder() {
+  const seller = o_seller.value.trim();
+  const client = o_client.value.trim();
+  const text = o_text.value.trim();
+  if (!seller || !text) return alert('أكمل اسم الموزع وتفاصيل الطلب');
+  DB.orders.push({
+    seller,
+    client: client || 'غير محدد',
+    text,
+    date: new Date().toLocaleString('ar-YE'),
+    status: 'بانتظار المشرف ⏳'
+  });
+  save();
+  o_text.value = '';
+  alert('تم حفظ الطلب للمشرف ✅ يمكنك الآن إرساله عبر واتساب');
+}
+
+function sendWhatsApp() {
+  const o = DB.orders[DB.orders.length - 1];
+  if (!o) return alert('لا يوجد طلب لإرساله');
+  const phone = (o_supervisor_phone.value || DB.supervisorPhone || '967777000000').replace(/\D/g, '');
+  const msg = `طلب جديد من الموزع: ${o.seller}\nالعميل: ${o.client}\nالطلب: ${o.text}\nالتاريخ: ${o.date}`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function render() {
+  o_supervisor_phone.value = DB.supervisorPhone || '967777000000';
+
+  customersList.innerHTML = DB.customers.map(c => {
+    const debt = DB.invoices.filter(i => String(i.cid) === String(c.id)).reduce((s, i) => s + i.total, 0);
+    const paid = DB.receipts.filter(r => String(r.cid) === String(c.id)).reduce((s, r) => s + r.amount, 0);
+    const locLink = c.map ? `<a href="${c.map}" target="_blank" rel="noopener">📍 عرض الخريطة</a>` : '';
+    return `<tr>
+      <td>${c.id}</td>
+      <td>${c.name}</td>
+      <td>${c.phone || '-'}</td>
+      <td>${c.loc || '-'} ${locLink ? '<br>' + locLink : ''}</td>
+      <td>${debt}</td>
+      <td>${paid}</td>
+      <td><b>${debt - paid}</b></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="7">لا يوجد عملاء بعد</td></tr>';
+
+  productsList.innerHTML = DB.products.map(p => {
+    const sold = p.out - p.ret;
+    return `<tr>
+      <td>${p.name}</td>
+      <td>${p.price}</td>
+      <td>${p.out}</td>
+      <td>${p.ret}</td>
+      <td>${sold}</td>
+      <td>${sold * p.price}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6">لا يوجد منتجات</td></tr>';
+
+  const sel = DB.customers.map((c, i) => `<option value="${i}">${c.id} - ${c.name}</option>`).join('');
+  inv_customer.innerHTML = sel;
+  rec_customer.innerHTML = sel;
+
+  inv_product.innerHTML = DB.products.map((p, i) => `<option value="${i}">${p.name} - ${p.price} ريال</option>`).join('');
+
+  invoicesList.innerHTML = DB.invoices.map(i => `
+    <div class="item-box">
+      🧾 فاتورة لـ <b>${i.customer}</b> (${i.date}) - الإجمالي: <b>${i.total} ريال</b><br>
+      <small>${i.items.map(x => `${x.name} × ${(x.qty - x.ret)} (مرتجع: ${x.ret})`).join(' | ')}</small>
+    </div>
+  `).join('') || 'لا يوجد فواتير';
+
+  receiptsList.innerHTML = DB.receipts.map(r => `
+    <div class="item-box">
+      💵 سند قبض - <b>${r.customer}</b> - دفع <b>${r.amount} ريال</b> - ${r.type} - ${r.date}
+    </div>
+  `).join('') || 'لا يوجد سندات';
+
+  ordersList.innerHTML = DB.orders.map(o => `
+    <div class="item-box">
+      🛵 <b>${o.seller}</b> → العميل: <b>${o.client}</b><br>
+      ${o.text}<br>
+      <small>${o.date} - ${o.status}</small>
+    </div>
+  `).join('') || 'لا يوجد طلبات';
+
+  const sales = DB.invoices.reduce((s, i) => s + i.total, 0);
+  const paidAll = DB.receipts.reduce((s, r) => s + r.amount, 0);
+  const prodRetValue = DB.products.reduce((s, p) => s + (p.ret * p.price), 0);
+  const invRetValue = DB.invoices.reduce((s, inv) =>
+    s + inv.items.reduce((acc, item) => acc + (item.ret * item.price), 0), 0
+  );
+  const retAll = prodRetValue + invRetValue;
+
+  k_sales.innerText = sales + ' ريال';
+  k_debt.innerText = (sales - paidAll) + ' ريال';
+  k_receipt.innerText = paidAll + ' ريال';
+  k_return.innerText = retAll + ' ريال';
+
+  reportBox.innerHTML = `
+    <p>• إجمالي الفواتير: <b>${DB.invoices.length}</b> فاتورة بقيمة <b>${sales} ريال</b></p>
+    <p>• إجمالي سندات القبض: <b>${DB.receipts.length}</b> سند بقيمة <b>${paidAll} ريال</b></p>
+    <p>• إجمالي المديونية المتبقية: <b>${sales - paidAll} ريال</b></p>
+    <p>• إجمالي قيمة المرتجع (المنتجات + الفواتير): <b>${retAll} ريال</b></p>
+    <p>• عدد العملاء: <b>${DB.customers.length}</b> | عدد المنتجات: <b>${DB.products.length}</b> | عدد طلبات الموزعين: <b>${DB.orders.length}</b></p>
+  `;
+}
+
+render();
 </script>
 </body>
 </html>
