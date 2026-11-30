@@ -1,48 +1,75 @@
-<!-- ... existing code ... -->
-            <!-- شعار وهوية النظام -->
-            <div class="text-center mb-6">
-                <div id="login-brand-logo-wrap" class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-600 to-emerald-500 text-white shadow-xl shadow-blue-900/40 mb-3 overflow-hidden border-2 border-slate-700/80">
-                    <svg id="login-default-logo" class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-                    <img id="login-custom-logo" src="" alt="شعار النظام" class="hidden w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('login-default-logo').classList.remove('hidden');">
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">منظومة التوزيع الميداني</h1>
-                <p class="text-slate-400 text-sm mt-1">إدارة عهدة السيارات • الفواتير • التحصيل والديون</p>
-            </div>
-<!-- ... existing code ... -->
-                    <!-- تفاصيل العميل والموزع -->
-                    <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-4">
-                        <div>
-                            <span class="text-slate-500 block">استلمنا من العميل:</span>
-                            <strong id="rec-customer-name" class="text-sm font-extrabold text-slate-900"></strong>
-                            <span id="rec-customer-phone" class="block text-slate-600 mt-0.5" dir="ltr"></span>
-                        </div>
-                        <div>
-                            <span class="text-slate-500 block">بواسطة الموزع / المحصل:</span>
-                            <strong id="rec-dist-name" class="text-sm font-extrabold text-blue-700"></strong>
-                            <span id="rec-note" class="block text-slate-600 mt-0.5"></span>
-                        </div>
-                    </div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منظومة التوزيع الميداني</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body style="font-family:sans-serif;background:#f1f5f9">
 
-                    <!-- جدول الحسابات -->
-                    <div class="space-y-2 text-sm border-t border-b border-slate-200 py-3 mb-4">
-                        <div class="flex justify-between">
-                            <span class="text-slate-600 font-bold">الرصيد السابق على العميل:</span>
-                            <span id="rec-prev-balance" class="font-extrabold text-slate-800"></span>
-                        </div>
-                        <div class="flex justify-between items-center bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
-                            <span class="text-emerald-900 font-extrabold">المبلغ المسدد (المستلم):</span>
-                            <span id="rec-paid-amount" class="text-lg font-black text-emerald-700"></span>
-                        </div>
-                        <div class="flex justify-between pt-1">
-                            <span class="text-slate-700 font-extrabold">الرصيد المتبقي على العميل:</span>
-                            <span id="rec-rem-balance" class="font-black text-rose-600"></span>
-                        </div>
-                    </div>
+<div id="loginPage" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px">
+<div style="background:white;border-radius:24px;padding:32px;width:100%;max-width:400px;text-align:center;box-shadow:0 10px 30px #0002">
+<div style="width:80px;height:80px;background:#2563eb;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px"><span style="color:white;font-size:40px;font-weight:900">ت</span></div>
+<h1 style="font-size:24px;font-weight:900">منظومة التوزيع الميداني</h1>
+<p style="color:#64748b;font-size:14px">إدارة المبيعات والمندوبين</p>
+<input id="user" style="width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;margin-top:20px" placeholder="اسم المستخدم" value="admin">
+<input id="pass" type="password" style="width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;margin-top:10px" placeholder="كلمة المرور" value="1234">
+<button onclick="login()" style="width:100%;background:#2563eb;color:white;padding:12px;border-radius:12px;font-weight:bold;margin-top:16px;border:none">دخول للنظام</button>
+<p style="font-size:12px;color:#94a3b8;margin-top:8px">admin / 1234</p>
+</div>
+</div>
 
-                    <!-- تفاصيل الأصناف المرتبطة بآخر فاتورة للعميل (إن وجدت) -->
-                    <div id="rec-items-box" class="hidden mb-4">
-                        <p class="text-xs font-extrabold text-slate-700 mb-1.5">بيان الأصناف المسحوبة في الفاتورة:</p>
-                        <table class="w-full text-xs border border-slate-200 rounded-lg overflow-hidden">
-                            <thead class="bg-slate-100 text-slate-700">
-                                <tr>
-                                    <th class="py-1.5 px-2 text-right">الصنف</th>
+<div id="mainPage" style="display:none;padding:16px;max-width:600px;margin:auto">
+<div style="background:#2563eb;color:white;padding:20px;border-radius:16px"><h2>أهلاً بك، ماجد 👋</h2><p>منظومة التوزيع الميداني</p></div>
+<div style="background:white;padding:20px;border-radius:16px;margin-top:16px">
+<h3>📝 عملية بيع جديدة</h3>
+<input id="cust" style="width:100%;border:1px solid #ddd;padding:12px;border-radius:12px;margin-top:8px" placeholder="اسم العميل">
+<input id="prod" style="width:100%;border:1px solid #ddd;padding:12px;border-radius:12px;margin-top:8px" placeholder="اسم المنتج">
+<input id="price" type="number" style="width:48%;border:1px solid #ddd;padding:12px;border-radius:12px;margin-top:8px" placeholder="السعر">
+<input id="qty" type="number" value="1" style="width:48%;border:1px solid #ddd;padding:12px;border-radius:12px;margin-top:8px" placeholder="الكمية">
+<button onclick="addSale()" style="width:100%;background:#22c55e;color:white;padding:12px;border-radius:12px;margin-top:12px;border:none;font-weight:bold">إضافة للسند +</button>
+</div>
+<div style="background:white;padding:20px;border-radius:16px;margin-top:16px">
+<h3>🧾 السند الحالي</h3>
+<div id="list">لا يوجد مبيعات بعد</div>
+<div style="display:flex;justify-content:space-between;font-weight:900;border-top:1px solid #eee;padding-top:10px;margin-top:10px"><span>الإجمالي:</span><span id="total">0 ريال</span></div>
+<button onclick="window.print()" style="width:100%;background:#1e293b;color:white;padding:12px;border-radius:12px;margin-top:12px;border:none;font-weight:bold">طباعة السند 🖨️</button>
+</div>
+<div style="background:white;padding:15px;margin:16px auto;width:300px;text-align:center;border:1px dashed #ccc">
+<div style="font-weight:900">منظومة التوزيع الميداني</div>
+<div style="font-size:12px">ماجد الأحمدي - عدن</div>
+<div id="printList" style="font-size:12px;margin-top:8px"></div>
+<div style="font-weight:900;margin-top:8px">الإجمالي: <span id="printTotal">0</span></div>
+<div style="font-size:11px;margin-top:8px">شكراً لتعاملكم معنا<br>نتمنى لكم يوماً سعيداً</div>
+</div>
+</div>
+
+<script>
+let sales=[];
+function login(){
+if(document.getElementById('user').value=='admin' && document.getElementById('pass').value=='1234'){
+document.getElementById('loginPage').style.display='none';
+document.getElementById('mainPage').style.display='block';
+}else{alert('جرب admin / 1234');}
+}
+function addSale(){
+let p=document.getElementById('prod').value;
+let pr=Number(document.getElementById('price').value);
+let q=Number(document.getElementById('qty').value);
+let c=document.getElementById('cust').value||'عميل';
+if(!p||!pr){alert('اكتب المنتج والسعر');return;}
+sales.push({p,pr,q,c,total:pr*q});render();
+document.getElementById('prod').value='';document.getElementById('price').value='';
+}
+function render(){
+let t=0,h='',ph='';
+sales.forEach(s=>{t+=s.total;h+='<div>'+s.p+' × '+s.q+' - '+s.c+' = '+s.total+'</div>';ph+='<div>'+s.p+' × '+s.q+' = '+s.total+'</div>';});
+document.getElementById('list').innerHTML=h||'لا يوجد مبيعات بعد';
+document.getElementById('printList').innerHTML=ph;
+document.getElementById('total').innerText=t+' ريال';
+document.getElementById('printTotal').innerText=t+' ريال';
+}
+</script>
+</body>
+</html>
