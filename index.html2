@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منظومة التوزيع الميداني</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:sans-serif;background:#f1f5f9}
+.receipt{width:300px;background:white;padding:15px;margin:auto;border:1px dashed #ccc;font-family:monospace}
+@media print{body *{visibility:hidden}.receipt,.receipt *{visibility:visible}.receipt{position:absolute;top:0;right:0;left:0}}
+</style>
+</head>
+<body>
+
+<!-- شاشة الدخول -->
+<div id="loginPage" class="min-h-screen flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 text-center">
+    <div class="w-20 h-20 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+      <span class="text-white text-4xl font-black">ت</span>
+    </div>
+    <h1 class="text-2xl font-black text-slate-800">منظومة التوزيع الميداني</h1>
+    <p class="text-slate-500 text-sm mt-1">إدارة المبيعات والمندوبين والمخزون</p>
+    <div class="mt-6 text-right space-y-3">
+      <label class="text-sm font-bold">اسم المستخدم</label>
+      <input id="user" class="w-full border rounded-xl p-3" placeholder="مثال: admin" value="admin">
+      <label class="text-sm font-bold">كلمة المرور</label>
+      <input id="pass" type="password" class="w-full border rounded-xl p-3" placeholder="1234" value="1234">
+      <button onclick="login()" class="w-full bg-blue-600 text-white p-3 rounded-xl font-bold">دخول للنظام ✅</button>
+      <p class="text-xs text-center text-slate-400">الدخول التجريبي: admin / 1234</p>
+    </div>
+  </div>
+</div>
+
+<!-- الصفحة الرئيسية -->
+<div id="mainPage" class="hidden p-4 max-w-3xl mx-auto">
+  <div class="bg-blue-600 text-white p-5 rounded-2xl flex justify-between items-center">
+    <div><h2 class="font-black text-xl">أهلاً بك، ماجد 👋</h2><p class="text-sm opacity-80">منظومة التوزيع الميداني</p></div>
+    <button onclick="logout()" class="bg-white text-blue-600 px-3 py-1 rounded-lg text-sm font-bold">خروج</button>
+  </div>
+
+  <div class="bg-white p-5 rounded-2xl shadow mt-4">
+    <h3 class="font-black mb-3">📝 عملية بيع جديدة</h3>
+    <input id="cust" class="w-full border rounded-xl p-3 mb-2" placeholder="اسم العميل">
+    <input id="prod" class="w-full border rounded-xl p-3 mb-2" placeholder="اسم المنتج">
+    <div class="flex gap-2">
+      <input id="price" type="number" class="w-full border rounded-xl p-3" placeholder="السعر">
+      <input id="qty" type="number" class="w-full border rounded-xl p-3" placeholder="الكمية" value="1">
+    </div>
+    <button onclick="addSale()" class="w-full bg-green-500 text-white p-3 rounded-xl font-bold mt-3">إضافة للسند +</button>
+  </div>
+
+  
